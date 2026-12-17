@@ -22,20 +22,96 @@ customer-review-sentiment-analysis/
 │   └── .gitkeep
 ├── tests/
 │   └── __init__.py
+├── scripts/
+│   └── verify_environment.py
 ├── .gitignore
 ├── requirements.txt
+├── requirements-lock.txt
 └── README.md
 ```
 
 ## Setup
 
-Create and activate a Python virtual environment in PowerShell:
+Use Python 3.12 (verified with 3.12.14). Create and activate a Python virtual
+environment in PowerShell from the repository root:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-lock.txt
+python -m ipykernel install --sys-prefix --name customer-review-sentiment-analysis --display-name "Python (Customer Review Sentiment Analysis)"
+python -m pip check
+python scripts/verify_environment.py
 ```
+
+`requirements.txt` pins the direct project dependencies, including `ipykernel`.
+`requirements-lock.txt` records the complete installed dependency set for
+Python 3.12 on Windows. Use the lock file to reproduce this environment.
+
+If `python` is not on PATH, replace the first command with the full path to a
+Python 3.12 executable. This machine's environment was created using:
+
+```powershell
+& "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -m venv .venv
+```
+
+Activation applies to the current terminal session. You can also run commands
+directly with `.\.venv\Scripts\python.exe` without activation. If PowerShell
+blocks activation, use that executable directly; no execution policy change is
+required.
+
+On Windows machines without long-path support, JupyterLab installation can hit
+the path-length limit. From the repository root, use an extended path for the
+installation command:
+
+```powershell
+$projectPython = '\\?\' + (Join-Path (Get-Location).Path '.venv\Scripts\python.exe')
+& $projectPython -m pip install -r requirements-lock.txt
+```
+
+## Jupyter Notebook
+
+After activation, launch Notebook from the project environment:
+
+```powershell
+python -m notebook
+```
+
+Select **Python (Customer Review Sentiment Analysis)** in the notebook's kernel
+menu. The kernel is installed inside `.venv`, so launch Jupyter from this
+environment. Re-register it after recreating or moving the environment.
+To confirm a notebook uses the project interpreter, run:
+
+```python
+import sys
+print(sys.executable)
+```
+
+The path should end in `.venv\Scripts\python.exe`. The verification script
+checks imports, direct dependency versions, kernel configuration, and execution
+in a real kernel. Use `python -m pip freeze` to view all installed versions.
+NLTK corpora are not downloaded during environment setup.
+
+### Verified dependency versions
+
+| Package | Version |
+| --- | --- |
+| Pandas | 3.1.2 |
+| NumPy | 2.5.5 |
+| Scikit-learn | 1.7.2 |
+| NLTK | 3.10.4 |
+| Matplotlib | 3.11.2 |
+| Seaborn | 0.13.2 |
+| Jupyter | 1.1.1 |
+| WordCloud | 1.9.6 |
+| Joblib | 1.6.0 |
+| pytest | 9.2.0 |
+| ipykernel | 7.4.0 |
+
+Verified with Python 3.12.14 on Windows: all listed packages import, `pip check`
+reports no broken requirements, and the project kernel executes using `.venv`.
+Scikit-learn 1.7.2 is pinned because Windows Application Control blocked a
+compiled module in 1.10.0 on this machine.
 
 ## Data
 
@@ -50,5 +126,6 @@ are ignored by Git; `.gitkeep` files preserve the empty directories.
 
 ## Project status
 
-The directory scaffold and dependency list are ready. Data processing, model
-training, evaluation, and tests have not yet been implemented.
+The project environment, pinned dependencies, and Jupyter kernel are configured.
+No review data was generated or changed during environment setup. Data processing,
+model training, evaluation, and application tests have not yet been implemented.

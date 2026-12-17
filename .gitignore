@@ -14,12 +14,21 @@ htmlcov/
 .venv/
 venv/
 env/
+ENV/
+.virtualenv/
 .env
 .env.*
 !.env.example
 
 # Notebook checkpoints and editor files
 .ipynb_checkpoints/
+.jupyter/
+.ipython/
+.cache/
+*.log
+*.joblib
+*.pkl
+*.pickle
 .idea/
 .vscode/
 .DS_Store
