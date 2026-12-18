@@ -15,13 +15,17 @@ customer-review-sentiment-analysis/
 ├── notebooks/
 │   └── .gitkeep
 ├── src/
-│   └── __init__.py
+│   ├── __init__.py
+│   ├── config.py
+│   └── utils.py
 ├── models/
 │   └── .gitkeep
 ├── reports/
 │   └── .gitkeep
 ├── tests/
-│   └── __init__.py
+│   ├── __init__.py
+│   ├── test_config.py
+│   └── test_utils.py
 ├── scripts/
 │   └── verify_environment.py
 ├── .gitignore
@@ -124,8 +128,48 @@ Store prepared datasets in `data/processed/`, exploratory notebooks in
 analysis outputs in `reports/`. Generated processed data, models, and reports
 are ignored by Git; `.gitkeep` files preserve the empty directories.
 
+## Configuration, utilities, and tests
+
+`src/config.py` defines absolute paths anchored to the repository location,
+including raw/processed datasets, the saved model, and the evaluation report.
+The random seed defaults to `42`, the planned dataset size to `10,000`, and the
+sentiment categories to `negative`, `neutral`, and `positive` (labels 0, 1, 2).
+These are initial planning defaults; the dataset size is not a count of existing
+reviews. Configuration imports do not create directories or generate data.
+
+Filesystem helpers in `src/utils.py` resolve relative paths against the project
+root, validate existence and file/directory types, and reject paths or resolved
+symlinks outside the allowed root. Pass `root=` to work within another directory.
+`ensure_directory` creates parents and is safe to call repeatedly;
+`create_project_directories` explicitly creates the configured folders.
+
+```python
+from src.config import RAW_DATASET_PATH
+from src.utils import configure_logging, get_logger, validate_path
+
+configure_logging("INFO")
+logger = get_logger(__name__)
+dataset = validate_path(RAW_DATASET_PATH, kind="file")
+logger.info("Dataset location: %s", dataset)
+```
+
+Logging includes timestamps, severity levels, and module names. Repeated setup
+reuses the project handler. Project logs do not propagate to root handlers, so
+they are not printed twice; the root logger configuration is left intact.
+
+Run the initial tests from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The suite checks configuration, working-directory independence, directory
+creation, invalid paths, and logging output/handler reuse. Filesystem tests use
+temporary directories and do not change review datasets or produce models.
+
 ## Project status
 
 The project environment, pinned dependencies, and Jupyter kernel are configured.
-No review data was generated or changed during environment setup. Data processing,
-model training, evaluation, and application tests have not yet been implemented.
+Configuration, filesystem/logging utilities, and their initial tests are ready.
+No review data was generated or changed. Data processing, model training, and
+evaluation have not yet been implemented.
