@@ -1,1 +1,1 @@
-review_id,review_text,sentiment
+review_id,template_id,product_category,review_text,rating,sentiment,review_date

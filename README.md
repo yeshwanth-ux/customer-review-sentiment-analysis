@@ -17,6 +17,7 @@ customer-review-sentiment-analysis/
 ├── src/
 │   ├── __init__.py
 │   ├── config.py
+│   ├── schema.py
 │   └── utils.py
 ├── models/
 │   └── .gitkeep
@@ -25,7 +26,10 @@ customer-review-sentiment-analysis/
 ├── tests/
 │   ├── __init__.py
 │   ├── test_config.py
+│   ├── test_schema.py
 │   └── test_utils.py
+├── docs/
+│   └── dataset_design.md
 ├── scripts/
 │   └── verify_environment.py
 ├── .gitignore
@@ -120,13 +124,21 @@ compiled module in 1.10.0 on this machine.
 ## Data
 
 `data/raw/customer_reviews.csv` currently contains only the proposed column header:
-`review_id,review_text,sentiment`. Add the actual review dataset before analysis
+`review_id,template_id,product_category,review_text,rating,sentiment,review_date`.
+Add the actual review dataset before analysis
 or training. No sample reviews or sentiment labels have been fabricated.
 
 Store prepared datasets in `data/processed/`, exploratory notebooks in
 `notebooks/`, reusable Python code in `src/`, trained models in `models/`, and
 analysis outputs in `reports/`. Generated processed data, models, and reports
 are ignored by Git; `.gitkeep` files preserve the empty directories.
+
+See [Dataset design](docs/dataset_design.md) for the seven-column schema,
+sentiment rules, rating constraints, template-family registry, separation policy,
+and mixed, negated, short, long, and noisy annotation examples. `src/schema.py`
+validates typed records and partitions existing records by fixed family
+assignments. Only `review_text` is a model feature; rating is audit metadata.
+The CSV remains header-only; the documentation examples are not dataset rows.
 
 ## Configuration, utilities, and tests
 
@@ -171,5 +183,7 @@ temporary directories and do not change review datasets or produce models.
 
 The project environment, pinned dependencies, and Jupyter kernel are configured.
 Configuration, filesystem/logging utilities, and their initial tests are ready.
-No review data was generated or changed. Data processing, model training, and
-evaluation have not yet been implemented.
+The dataset schema, labeling policy, family split design, and validation tests
+are also ready. The CSV header reflects the schema; no review rows have been
+generated. Data processing, model training, and evaluation have not yet been
+implemented.

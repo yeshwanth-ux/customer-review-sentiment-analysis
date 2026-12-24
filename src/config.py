@@ -19,6 +19,8 @@ RANDOM_SEED = 42
 # Target for future dataset preparation, not the number of currently stored rows.
 DATASET_SIZE = 10_000
 CATEGORIES = ("negative", "neutral", "positive")
+SENTIMENT_LABELS = CATEGORIES
+PRODUCT_CATEGORIES = ("electronics", "clothing", "home", "books", "beauty")
 CATEGORY_TO_LABEL = {category: label for label, category in enumerate(CATEGORIES)}
 
 PROJECT_DIRECTORIES = (
