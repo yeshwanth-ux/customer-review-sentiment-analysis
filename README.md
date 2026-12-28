@@ -17,6 +17,7 @@ customer-review-sentiment-analysis/
 ├── src/
 │   ├── __init__.py
 │   ├── config.py
+│   ├── data_generator.py
 │   ├── schema.py
 │   └── utils.py
 ├── models/
@@ -26,10 +27,12 @@ customer-review-sentiment-analysis/
 ├── tests/
 │   ├── __init__.py
 │   ├── test_config.py
+│   ├── test_data_generator.py
 │   ├── test_schema.py
 │   └── test_utils.py
 ├── docs/
-│   └── dataset_design.md
+│   ├── dataset_design.md
+│   └── dataset_generation.md
 ├── scripts/
 │   └── verify_environment.py
 ├── .gitignore
@@ -123,10 +126,9 @@ compiled module in 1.10.0 on this machine.
 
 ## Data
 
-`data/raw/customer_reviews.csv` currently contains only the proposed column header:
+`data/raw/customer_reviews.csv` contains 3,000 synthetic reviews with this header:
 `review_id,template_id,product_category,review_text,rating,sentiment,review_date`.
-Add the actual review dataset before analysis
-or training. No sample reviews or sentiment labels have been fabricated.
+These are generated examples, not real customer feedback.
 
 Store prepared datasets in `data/processed/`, exploratory notebooks in
 `notebooks/`, reusable Python code in `src/`, trained models in `models/`, and
@@ -138,16 +140,28 @@ sentiment rules, rating constraints, template-family registry, separation policy
 and mixed, negated, short, long, and noisy annotation examples. `src/schema.py`
 validates typed records and partitions existing records by fixed family
 assignments. Only `review_text` is a model feature; rating is audit metadata.
-The CSV remains header-only; the documentation examples are not dataset rows.
+The hand-authored documentation examples remain separate from dataset rows.
+
+Regenerate the raw dataset from the repository root (replaces the raw CSV only
+after successful generation and validation):
+
+```powershell
+.\.venv\Scripts\python.exe -m src.data_generator --size 3000 --seed 42
+```
+
+The command prints counts by sentiment, rating, category, style, split, family,
+and full template ID. See [Generation results](docs/dataset_generation.md) for
+the inspected distribution, finite capacity policy, and reproducibility details.
+Raw typos, punctuation, casing, and shorthand are deliberately preserved.
 
 ## Configuration, utilities, and tests
 
 `src/config.py` defines absolute paths anchored to the repository location,
 including raw/processed datasets, the saved model, and the evaluation report.
-The random seed defaults to `42`, the planned dataset size to `10,000`, and the
+The random seed defaults to `42`, the generation size to `3,000`, and the
 sentiment categories to `negative`, `neutral`, and `positive` (labels 0, 1, 2).
-These are initial planning defaults; the dataset size is not a count of existing
-reviews. Configuration imports do not create directories or generate data.
+These are generation defaults; validate the actual CSV independently.
+Configuration imports do not create directories or generate data.
 
 Filesystem helpers in `src/utils.py` resolve relative paths against the project
 root, validate existence and file/directory types, and reject paths or resolved
@@ -176,7 +190,8 @@ Run the initial tests from the repository root:
 ```
 
 The suite checks configuration, working-directory independence, directory
-creation, invalid paths, and logging output/handler reuse. Filesystem tests use
+creation, invalid paths, logging output/handler reuse, schema rules, and seeded
+generation with uniqueness and split invariants. Filesystem tests use
 temporary directories and do not change review datasets or produce models.
 
 ## Project status
@@ -184,6 +199,5 @@ temporary directories and do not change review datasets or produce models.
 The project environment, pinned dependencies, and Jupyter kernel are configured.
 Configuration, filesystem/logging utilities, and their initial tests are ready.
 The dataset schema, labeling policy, family split design, and validation tests
-are also ready. The CSV header reflects the schema; no review rows have been
-generated. Data processing, model training, and evaluation have not yet been
-implemented.
+are also ready. The raw CSV now contains 3,000 unique synthetic reviews.
+Data cleaning, model training, and evaluation have not yet been implemented.

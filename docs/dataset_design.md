@@ -1,8 +1,8 @@
 # Dataset schema and sentiment labeling design
 
-This is a design contract for future synthetic data. No dataset rows are created
-at this stage. Examples below are hand-authored annotation illustrations, not
-training or test records. The raw CSV contains only the seven-column header.
+This contract was defined before generation. The raw CSV now contains 3,000
+synthetic reviews generated under it; see [Generation results](dataset_generation.md).
+Examples below are hand-authored annotation illustrations, not dataset records.
 
 ## Schema
 
@@ -21,10 +21,10 @@ quotes, or newlines using standard CSV escaping. No field may be missing/null.
 
 `src/schema.py` defines column names, permitted ratings, family registry,
 validation, and partitioning. `src/config.py` defines paths, product categories,
-sentiment labels, seed 42, and a future target of 10,000 records. `CATEGORIES`
+sentiment labels, seed 42, and a default generation target of 3,000 records. `CATEGORIES`
 remains an alias for sentiment categories for compatibility; use
 `PRODUCT_CATEGORIES` for product groups. Label encoding is negative=0, neutral=1,
-positive=2. The target size does not imply that any records currently exist.
+positive=2. The configured target must be checked against the actual CSV size.
 
 ## Labeling policy — decide before generation
 
@@ -100,8 +100,9 @@ guidelines rather than generic schema rejection rules.
 All three sentiment branches and all product categories should appear in both
 splits when generation begins. Allocate records across cells deliberately and
 report actual counts. Five families are reserved for each split; this is a
-50/50 family allocation, not a guaranteed row ratio. Row quotas and the final
-train/test record ratio remain to be selected before future generation.
+50/50 family allocation, not a guaranteed row ratio. Day 5 generation uses an
+80/20 row quota: 2,400 training rows and 600 test rows. Within each split, rows
+are balanced across sentiment, style/family, and product category.
 
 `partition_records` applies the fixed registry without random row splitting.
 It validates records, rejects duplicate IDs and exact text duplicates across

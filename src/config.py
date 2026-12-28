@@ -16,8 +16,8 @@ MODEL_PATH = MODELS_DIR / "sentiment_model.joblib"
 REPORT_PATH = REPORTS_DIR / "evaluation_report.json"
 
 RANDOM_SEED = 42
-# Target for future dataset preparation, not the number of currently stored rows.
-DATASET_SIZE = 10_000
+# Default synthetic generation size; actual CSV size is checked separately.
+DATASET_SIZE = 3_000
 CATEGORIES = ("negative", "neutral", "positive")
 SENTIMENT_LABELS = CATEGORIES
 PRODUCT_CATEGORIES = ("electronics", "clothing", "home", "books", "beauty")
