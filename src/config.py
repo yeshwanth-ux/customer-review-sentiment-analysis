@@ -12,6 +12,8 @@ REPORTS_DIR = PROJECT_ROOT / "reports"
 
 RAW_DATASET_PATH = RAW_DATA_DIR / "customer_reviews.csv"
 PROCESSED_DATASET_PATH = PROCESSED_DATA_DIR / "customer_reviews_processed.csv"
+VALIDATED_DATASET_PATH = PROCESSED_DATA_DIR / "validated_reviews.csv"
+QUALITY_REPORT_PATH = REPORTS_DIR / "dataset_quality_summary.json"
 MODEL_PATH = MODELS_DIR / "sentiment_model.joblib"
 REPORT_PATH = REPORTS_DIR / "evaluation_report.json"
 

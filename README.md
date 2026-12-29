@@ -18,6 +18,7 @@ customer-review-sentiment-analysis/
 │   ├── __init__.py
 │   ├── config.py
 │   ├── data_generator.py
+│   ├── data_validator.py
 │   ├── schema.py
 │   └── utils.py
 ├── models/
@@ -28,11 +29,13 @@ customer-review-sentiment-analysis/
 │   ├── __init__.py
 │   ├── test_config.py
 │   ├── test_data_generator.py
+│   ├── test_data_validator.py
 │   ├── test_schema.py
 │   └── test_utils.py
 ├── docs/
 │   ├── dataset_design.md
-│   └── dataset_generation.md
+│   ├── dataset_generation.md
+│   └── dataset_validation.md
 ├── scripts/
 │   └── verify_environment.py
 ├── .gitignore
@@ -154,6 +157,20 @@ and full template ID. See [Generation results](docs/dataset_generation.md) for
 the inspected distribution, finite capacity policy, and reproducibility details.
 Raw typos, punctuation, casing, and shorthand are deliberately preserved.
 
+Validate the raw CSV without regenerating or cleaning it:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.data_validator
+```
+
+On success this writes `data/processed/validated_reviews.csv` and
+`reports/dataset_quality_summary.json`. Validation checks schema, duplicates,
+template provenance, text/label/rating agreement, and explicit mixed/negated
+rules. Failed validation returns a nonzero exit code and does not replace the
+validated CSV. The raw source is never written. See
+[Validation results](docs/dataset_validation.md) for details and limitations.
+Both generated outputs remain ignored by Git under the existing artifact policy.
+
 ## Configuration, utilities, and tests
 
 `src/config.py` defines absolute paths anchored to the repository location,
@@ -191,7 +208,8 @@ Run the initial tests from the repository root:
 
 The suite checks configuration, working-directory independence, directory
 creation, invalid paths, logging output/handler reuse, schema rules, and seeded
-generation with uniqueness and split invariants. Filesystem tests use
+generation with uniqueness and split invariants, and validation of corrupted
+inputs with source preservation. Filesystem tests use
 temporary directories and do not change review datasets or produce models.
 
 ## Project status
@@ -200,4 +218,6 @@ The project environment, pinned dependencies, and Jupyter kernel are configured.
 Configuration, filesystem/logging utilities, and their initial tests are ready.
 The dataset schema, labeling policy, family split design, and validation tests
 are also ready. The raw CSV now contains 3,000 unique synthetic reviews.
+All 3,000 passed dataset validation, and a validated copy and quality summary
+have been saved locally. Rating remains excluded from model features.
 Data cleaning, model training, and evaluation have not yet been implemented.
