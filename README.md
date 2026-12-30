@@ -13,7 +13,8 @@ customer-review-sentiment-analysis/
 │   └── processed/
 │       └── .gitkeep
 ├── notebooks/
-│   └── .gitkeep
+│   ├── .gitkeep
+│   └── 01_data_exploration.ipynb
 ├── src/
 │   ├── __init__.py
 │   ├── config.py
@@ -171,6 +172,21 @@ validated CSV. The raw source is never written. See
 [Validation results](docs/dataset_validation.md) for details and limitations.
 Both generated outputs remain ignored by Git under the existing artifact policy.
 
+## Exploratory data analysis
+
+Open `notebooks/01_data_exploration.ipynb` with the project kernel and run all
+cells. Launch Jupyter from the repository root or the `notebooks` directory.
+The notebook loads the validated CSV, inspects schema/dtypes and samples, checks
+uniqueness and missing values, and analyzes sentiments, ratings, categories,
+template counts, styles, text lengths, and family-based splits. It displays raw
+mixed, negated, and noisy examples, summary tables, and charts.
+
+Tables, four chart images, and `eda_summary.json` are saved under `reports/eda/`
+(ignored generated artifacts). The notebook retains executed cell outputs.
+Input file hashes are checked before and after EDA; neither dataset is changed.
+Ratings and all derived metadata remain excluded from model features. Designed
+class balance and shared synthetic phrasing limit conclusions about real reviews.
+
 ## Configuration, utilities, and tests
 
 `src/config.py` defines absolute paths anchored to the repository location,
@@ -220,4 +236,5 @@ The dataset schema, labeling policy, family split design, and validation tests
 are also ready. The raw CSV now contains 3,000 unique synthetic reviews.
 All 3,000 passed dataset validation, and a validated copy and quality summary
 have been saved locally. Rating remains excluded from model features.
+An executed exploratory notebook and initial statistics/visualizations are ready.
 Data cleaning, model training, and evaluation have not yet been implemented.
